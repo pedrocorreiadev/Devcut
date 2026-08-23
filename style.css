@@ -1,0 +1,983 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    font-family: "Poppins", sans-serif;
+    background-color: #0f0f0f;
+    color: #fff;
+    background: url('img/barbearia.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 110vh;
+}
+
+/* Header principal */
+.topo-site {
+    background-color: #1a1a1a;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+    padding: 15px 0;
+    position: fixed; 
+    top: 0;
+    width: 100%; 
+    z-index: 1000;
+}
+
+/* Container para centralizar conteúdo */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Logo */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    width: 70px;
+    height: 70px;
+}
+
+.logo h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #00bcd4;
+}
+
+/* Menu */
+.menu {
+    display: flex;
+    align-items: center;
+}
+
+.menu a {
+    color: #fff;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    color: #00bcd4;
+    text-shadow: 0 0 5px #00bcd4;
+}
+
+/* Estilos dos Botões */
+
+/* Estilo Base para Ações/Botões */
+.btn-acao, .btn-acao-outline {
+    font-family: "Poppins", sans-serif;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-left: 25px;
+}
+
+/* Botão: Agendar Horário */
+.btn-acao {
+    background-color: #00bcd4;
+    color: #1a1a1a;
+    border: 2px solid #00bcd4;
+}
+
+.btn-acao:hover {
+    background-color: transparent;
+    color: #00bcd4;
+    border: 2px solid #00bcd4;
+    box-shadow: 0 0 10px rgba(0, 188, 212, 0.7);
+}
+
+/* Botão: Contato (contorno) */
+.btn-acao-outline {
+    background-color: transparent;
+    color: #fff;
+    border: 2px solid #fff;
+}
+
+.btn-acao-outline:hover {
+    color: #00bcd4;
+    border-color: #00bcd4;
+}
+
+/*Estilos da Seção Principal */
+.conteudo-principal {
+    padding-top: 120px; 
+    padding-bottom: 100px;
+    text-align: center;
+}
+
+.conteudo-principal h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    color: #00bcd4;
+}
+
+/* Responsivo (mobile) */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .menu {
+        margin-top: 15px;
+        /* Usa flex-wrap para permitir que os links quebrem a linha */
+        flex-wrap: wrap;
+        justify-content: center; /* Centraliza os itens no mobile */
+        width: 100%;
+    }
+
+    .menu a, .btn-acao, .btn-acao-outline {
+        margin: 8px 10px; /* Espaçamento mais compacto para mobile */
+        display: block; /* Garante que os botões/links ocupem o espaço corretamente */
+        text-align: center;
+    }
+
+    /* Ajuste para o logo no mobile */
+    .logo {
+        width: 100%;
+        justify-content: center;
+    }
+}
+/* Logo do Nome "DevCut" */
+.logo img:nth-child(2) {
+    width: 100px;
+    height: auto;
+}
+
+/* Estilos do Formulário de Agendamento */
+
+#form-agendamento {
+    background-color: #2c2c2c;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    width: 100%;
+    max-width: 450px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: auto; /* Para centralizar na página de agendamento */
+}
+
+
+label {
+    font-weight: bold;
+    color: #e0e0e0;
+    margin-bottom: 5px;
+    display: block; /* Garante que a label ocupe sua própria linha */
+}
+
+
+input[type="text"],
+input[type="date"],
+select {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    border: 1px solid #555;
+    border-radius: 6px;
+    background-color: #3a3a3a;
+    color: #ffffff;
+    box-sizing: border-box;
+    font-size: 16px;
+    transition: border-color 0.3s;
+    appearance: none;
+}
+
+
+input[type="text"]:focus,
+input[type="date"]:focus,
+select:focus {
+    border-color: #f3f2f1;
+    outline: none;
+    box-shadow: 0 0 5px rgba(7, 7, 7, 0.5);
+}
+
+/* --- ESTILO DO BOTÃO DE ENVIAR (SUBMIT) --- */
+button[type="submit"] {
+    background-color: #ffffff;
+    color: #1a1a1a;
+    border: none;
+    padding: 15px;
+    border-radius: 6px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+    margin-top: 15px;
+}
+
+/* Efeito ao passar o mouse sobre o botão */
+button[type="submit"]:hover {
+    background-color: #00bcd4;
+}
+
+/* Efeito ao clicar no botão */
+button[type="submit"]:active {
+    transform: scale(0.99);
+}
+
+/*ESTILO PARA DISPOSITIVOS MÓVEIS */
+@media (max-width: 600px) {
+    #form-agendamento {
+        margin: 20px;
+        padding: 30px;
+    }
+}
+
+/* --- ESTILO PARA A ÁREA DE SELEÇÃO DO BARBEIRO (Container) --- */
+#container-barbeiro-selecao {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px;
+    margin-top: -5px;
+    margin-bottom: 15px;
+    border: 1px dashed #444;
+    border-radius: 8px;
+    background-color: #333;
+}
+
+/* --- ESTILO DA IMAGEM DO BARBEIRO (Foto) --- */
+#barbeiro-foto {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%; /* Deixa a foto circular */
+    object-fit: cover;
+    border: 3px solid #00bcd4; /* Borda de destaque */
+    margin-bottom: 10px;
+}
+
+/* Estilo para a mensagem antes da seleção */
+#mensagem-selecao {
+    font-size: 0.9em;
+    color: #aaa;
+    margin: 0;
+}
+
+/* --- ESTILO PARA A ÁREA DE SELEÇÃO DO BARBEIRO (Container) --- */
+#container-barbeiro-selecao {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px;
+    margin-top: -5px;
+    margin-bottom: 15px;
+    border: 1px dashed #444;
+    border-radius: 8px;
+    background-color: #333;
+}
+
+/* --- ESTILO DA IMAGEM DO BARBEIRO (Foto) --- */
+#barbeiro-foto {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%; /* Deixa a foto circular */
+    object-fit: cover;
+    border: 3px solid #00bcd4; /* Borda de destaque */
+    margin-bottom: 10px;
+}
+
+/* Estilo para a mensagem antes da seleção */
+#mensagem-selecao {
+    font-size: 0.9em;
+    color: #aaa;
+    margin: 0;
+}
+
+/* --- Seção Nossos Trabalhos/Galeria --- */
+.nossos-trabalhos {
+    background-color: #111; /* Fundo escuro para destacar as fotos */
+    padding: 80px 0;
+    text-align: center;
+}
+
+/* Correção para o container do Portifolio */
+.nossos-trabalhos .container {
+    display: block; /* Garante que o título (.section-title) fique acima do .galeria-container */
+}
+
+.nossos-trabalhos h2 {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    color: #00bcd4;
+}
+
+.galeria-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap; /* Permite que as imagens quebrem a linha em telas menores */
+}
+
+.imagem-galeria {
+    width: 300px; 
+    height: 300px; 
+    border-radius: 10px;
+    overflow: hidden; /* Garante que a imagem não saia do contêiner arredondado */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.imagem-galeria img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Faz a imagem cobrir todo o espaço sem distorcer */
+    transition: transform 0.3s ease;
+}
+
+.imagem-galeria:hover {
+    transform: scale(1.05); /* para dar zoom na imagem ao passar mouse */
+    box-shadow: 0 8px 25px rgba(0, 188, 212, 0.4);
+}
+
+.imagem-galeria:hover img {
+    transform: scale(1.1);
+}
+
+/* --- Seção Hero Do inicio da pagina --- */
+.hero {
+    position: relative;
+    height: 150vh; /* Altura total */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    background: url('/img/background\ aprimorado.png') no-repeat center center/cover; /* Imagem de fundo */
+    /* adiciona um overlay escuro para melhorar de ler */
+    box-shadow: inset 0 0 0 1000px rgba(0, 0, 0, 0.6);
+    margin-top: -95px; /* Ajusta para compensar o header fixo, se necessário */
+    padding-top: 95px; /* Adiciona o padding para o conteúdo não ficar por baixo do header */
+}
+
+.hero .container {
+    max-width: 900px;
+}
+
+.hero h1 {
+    font-size: 4.5rem;
+    margin-bottom: 20px;
+    font-weight: 700;
+    color: #00bcd4;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.hero p {
+    font-size: 1.8rem;
+    margin-bottom: 40px;
+    line-height: 1.6;
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.7);
+}
+
+
+/* Ajuste para o padding-top do main, já que o hero ocupa a tela toda */
+main.conteudo-principal {
+    padding-top: 0;
+    padding-bottom: 0; 
+}
+/* --- Responsividade para a Seção Hero --- */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 3rem; /* Ajustado para telas menores */
+    }
+
+    .hero p {
+        font-size: 1.4rem; /* Ajustado para telas menores */
+    }
+}
+
+@media (max-width: 480px) {
+    .hero h1 {
+        font-size: 2.5rem; /* Ajustado para telas bem pequenas */
+    }
+
+    .hero p {
+        font-size: 1.2rem; /* Ajustado para telas bem pequenas */
+    }
+}
+
+/* --- NOVOS ESTILOS: Seção Nossos Trabalhos/Galeria --- */
+.nossos-trabalhos {
+    background-color: #111;
+    padding: 80px 0;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    color: #00bcd4;
+    text-align: center;
+}
+
+/* --- Estilos Para Serviços/Destaques --- */
+
+
+.nossos-servicos {
+    padding: 80px 0;
+    background-color: #1a1a1a; /* cor preta padrão do site */
+}
+
+.servicos-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap; /* Para responsividade */
+}
+
+.nossos-servicos-lista {
+    padding: 80px 0;
+    background-color: #1a1a1a;
+}
+
+.servicos-wrapper {
+    display: flex;
+    justify-content: space-around; /* Espaça as colunas */
+    gap: 40px;
+    flex-wrap: wrap;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.servico-categoria {
+    width: 45%; /* Cada categoria ocupa quase metade do espaço */
+    min-width: 300px; /* Largura mínima para telas menores */
+}
+
+.servico-categoria h3 {
+    font-size: 1.8rem;
+    color: #00bcd4;
+    border-bottom: 2px solid #00bcd4;
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.servico-categoria ul {
+    list-style: none;
+    padding: 0;
+}
+
+.servico-categoria li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px dashed #444;
+    font-size: 1.1rem;
+    color: #ccc;
+}
+
+.servico-categoria li:last-child {
+    border-bottom: none; /* Remove a linha do último item */
+}
+
+.preco-lista {
+    font-weight: 600;
+    color: #fff;
+}
+
+/* Estilos e background da pagina de agendamento */
+body.agendamento {
+    background-image: url('/img/Fundo\ Agendamento\ 3.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* Mantém o fundo fixo ao rolar */
+}
+
+#form-agendamento {
+    background-color: #222;
+    border: 1px solid #00bcd4;
+}
+
+#form-agendamento label {
+    color: #00bcd4;
+}
+
+#form-agendamento input,
+#form-agendamento select {
+    background-color: #333;
+    border-color: #00bcd4;
+    color: #fff;
+}
+
+#form-agendamento button[type="submit"] {
+    background-color: #00bcd4;
+    color: #1a1a1a;
+    font-weight: bold;
+}
+
+#form-agendamento button[type="submit"]:hover {
+    background-color: #fff;
+    color: #000;
+}
+
+/* --- Seção Destaques (Os 2 Quadrados acima da Historia da Barbearia) --- */
+
+.destaques-servicos {
+    background-color: #111; /* Fundo escuro */
+    padding: 60px 0; 
+    border-top: 1px solid #222;
+    border-bottom: 1px solid #222;
+}
+
+/* Ajusta o container para alinhar os quadrados */
+.destaques-servicos .container {
+    display: flex;
+    justify-content: center; /* Centraliza os quadrados */
+    align-items: stretch; /* Faz os quadrados terem a mesma altura */
+    gap: 30px; /* Espaço entre os quadrados */
+    flex-wrap: wrap; /* Permite quebrar a linha em telas menores */
+}
+
+.destaque-box {
+    background-color: #1a1a1a; /* Cor de fundo padrão do site */
+    border-radius: 10px;
+    overflow: hidden; /* Garante que a imagem se ajuste ao raio da borda */
+    flex-basis: 400px; /* Largura inicial de cada quadrado */
+    flex-grow: 1;      /* Permite que cresçam se houver espaço */
+    max-width: 450px;  /* Limite máximo de largura */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    border: 1px solid #2c2c2c;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.destaque-box:hover {
+     transform: translateY(-5px); /* Efeito ao passar o mouse */
+     box-shadow: 0 8px 25px rgba(0, 188, 212, 0.2); /* Destaque no hover */
+}
+
+.destaque-box img {
+    width: 100%;
+    height: 250px; /* Altura fixa para a foto do barbeiro */
+    object-fit: cover; /* Garante que a imagem cubra o espaço sem distorcer */
+    display: block;
+}
+
+.destaque-box h3 {
+    font-size: 1.5rem;
+    color: #00bcd4; /* Cor de destaque */
+    margin: 20px 0 10px 0;
+}
+
+.destaque-box p {
+    font-size: 1rem;
+    color: #ccc;
+    padding: 0 20px 15px 20px;
+    line-height: 1.5;
+}
+
+/* Responsividade para os quadrados (celular) */
+@media (max-width: 900px) {
+    .destaques-servicos .container {
+        flex-direction: column; /* Empilha os quadrados */
+        align-items: center; /* Centraliza os quadrados empilhados */
+    }
+
+    .destaque-box {
+        width: 90%; /* Ocupa mais largura no celular */
+        max-width: 450px;
+        flex-basis: auto; /* Reseta a base flex */
+    }
+}
+
+/* --- Botão dos Quadrados de Destaque --- */
+
+.btn-destaque {
+    display: inline-block; /* Permite aplicar padding e margin */
+    margin-bottom: 25px;   /* Espaçamento inferior */
+    padding: 10px 25px;
+    border: 2px solid #00bcd4;
+    color: #00bcd4;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.btn-destaque:hover {
+    background-color: #00bcd4;
+    color: #1a1a1a; /* Cor de fundo escura padrão do site */
+    box-shadow: 0 0 10px rgba(0, 188, 212, 0.7);
+}
+
+/* --- Seção Sobre Nós --- */
+
+.sobre-nos {
+    background-color: #1a1a1a; /* Fundo escuro padrão do site */
+    padding: 80px 0;
+    border-bottom: 1px solid #222;
+}
+
+/* Container flexível para alinhar texto e imagem */
+.sobre-nos .container {
+    display: flex;
+    align-items: center; /* Alinha verticalmente o texto e a imagem */
+    justify-content: space-between;
+    gap: 40px; /* Espaço entre o texto e a imagem */
+    flex-wrap: wrap;
+}
+
+/* Coluna da esquerda (Texto) */
+.sobre-texto {
+    flex-basis: 50%; /* Tenta ocupar 50% da largura */
+    flex-grow: 1;
+    min-width: 300px; /* Largura mínima */
+}
+
+/* Título da parte "Sobre" alinhado à esquerda */
+.section-title-left {
+    font-size: 2.5rem;
+    margin-bottom: 25px;
+    color: #00bcd4;
+    text-align: left; /* Alinhado à esquerda */
+}
+
+.sobre-texto p {
+    font-size: 1rem;
+    color: #ccc;
+    line-height: 1.7;
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.sobre-texto strong {
+    color: #00bcd4;
+    font-weight: 600;
+}
+
+/* Coluna da direita (Imagem) */
+.sobre-imagem {
+    flex-basis: 40%;
+    flex-grow: 1;
+    min-width: 300px;
+}
+
+.sobre-imagem img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+/* Responsividade para a parte do "Sobre" */
+@media (max-width: 900px) {
+    .sobre-nos .container {
+        flex-direction: column; /* Empilha texto e imagem */
+    }
+
+    .section-title-left,
+    .sobre-texto p {
+        text-align: center; /* Centraliza o texto no celular */
+    }
+
+    .sobre-imagem {
+        margin-top: 30px; /* Espaço entre o texto e a imagem */
+        max-width: 450px; /* Limita a largura da imagem no celular */
+    }
+}
+
+/* --- Seção dos 4 quadrados --- */
+
+.extras-servicos {
+    background-color: #111; /* Fundo mais escuro */
+    padding: 80px 0;
+    border-bottom: 1px solid #222;
+}
+
+.extras-grid {
+    display: flex;
+    justify-content: center;
+    align-items: stretch; /* Garante que todos tenham a mesma altura */
+    flex-wrap: wrap;
+    gap: 20px; /* Espaço entre os quadrados */
+    margin-top: 40px; /* pra espaçar abaixo do titulo */
+}
+
+.extra-box {
+    background-color: #1a1a1a; /* Fundo do quadrado */
+    border: 1px solid #2c2c2c;
+    border-radius: 10px;
+    padding: 30px 20px;
+    text-align: center;
+    flex-basis: 250px; /* largura base pros quadrados */
+    flex-grow: 1;
+    max-width: 280px;  /* Largura máxima pros quadrados */
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.extra-box:hover {
+    transform: translateY(-5px);
+    border-color: #00bcd4; /* Destaque no hover */
+    box-shadow: 0 8px 25px rgba(0, 188, 212, 0.15);
+}
+
+.extra-box h3 {
+    font-size: 1.3rem;
+    color: #00bcd4; /* Cor de destaque */
+    font-weight: 600;
+}
+
+/* --- Seção Equipe --- */
+
+.nossa-equipe {
+    background-color: #1a1a1a; /* pra deixar o fundo escuro */
+    padding: 80px 0;
+    border-top: 1px solid #222; /* pra separar as linhas */
+}
+
+.equipe-grid {
+    display: flex;
+    justify-content: center;
+    align-items: stretch; /* pra tudo ficar na altura igual */
+    flex-wrap: wrap;
+    gap: 30px; /* pra espaçar os quadrados */
+    margin-top: 40px; /* pra espaçar o titulo */
+}
+
+.membro-equipe {
+    background-color: #111; /* Fundo do quadrado (mais escuro) */
+    border: 1px solid #2c2c2c;
+    border-radius: 10px;
+    padding: 30px 25px;
+    text-align: center;
+    flex-basis: 260px; /* Largura base da foto */
+    flex-grow: 1;
+    max-width: 300px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.membro-equipe:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 188, 212, 0.15);
+}
+
+.membro-equipe img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%; /* pra deixar a foto circular */
+    object-fit: cover; 
+    border: 3px solid #00bcd4; 
+    margin-bottom: 20px;
+}
+
+.membro-equipe h3 {
+    font-size: 1.4rem;
+    color: #fff;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.membro-equipe p {
+    font-size: 1rem;
+    color: #00bcd4; 
+    font-weight: 600;
+}
+
+/* --- Descrição da Categoria (Preços e Planos) --- */
+
+.categoria-descricao {
+    font-size: 0.95rem;
+    color: #aaa; /* Um cinza mais claro */
+    line-height: 1.5;
+    margin-top: -15px; /* Puxa o texto para perto do título H3 */
+    margin-bottom: 25px; /* Empurra a lista <ul> para baixo */
+    text-align: left;
+    font-style: italic;
+    max-width: 90%; /* Garante que não encoste na borda */
+}
+
+/* --- Modal de Confirmação (Preto e Azul) --- */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7); /* Fundo preto semi-transparente */
+    z-index: 2000;
+    display: none; /* Começa escondido */
+}
+
+.custom-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #1a1a1a; /* Fundo preto */
+    border: 2px solid #00bcd4; /* Borda azul */
+    border-radius: 10px;
+    padding: 30px 40px;
+    width: 90%;
+    max-width: 400px;
+    z-index: 2001;
+    text-align: center;
+    box-shadow: 0 5px 30px rgba(0, 188, 212, 0.2);
+    display: none; /* Começa escondido */
+}
+
+.modal-icon {
+    font-size: 4rem;
+    color: #00bcd4; /* Ícone azul */
+    margin-bottom: 15px;
+}
+
+.custom-modal h2 {
+    color: #fff; /* Título branco (sobre fundo preto) */
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+}
+
+.custom-modal p {
+    color: #ccc; /* Texto cinza claro */
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.btn-modal-close {
+    background-color: #00bcd4; /* Botão azul */
+    color: #1a1a1a; /* Texto preto */
+    border: none;
+    padding: 12px 30px;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-modal-close:hover {
+    background-color: #fff; /* Hover branco */
+    color: #1a1a1a;
+}
+
+/* --- Seção Footer (Localização e Horas) --- */
+
+.footer-contato {
+    background-color: #111; /* Fundo mais escuro */
+    padding: 80px 0;
+    border-top: 1px solid #222;
+}
+
+.footer-subtitle {
+    text-align: center;
+    color: #aaa;
+    font-size: 1rem;
+    margin-bottom: 5px;
+    font-weight: 300;
+}
+
+.footer-contato .section-title {
+    margin-bottom: 50px; /* Mais espaço após o título */
+}
+
+.footer-content-wrapper {
+    display: flex;
+    justify-content: space-between;
+    gap: 50px;
+    flex-wrap: wrap;
+}
+
+/* Coluna da Esquerda (Info) */
+.footer-info {
+    flex-basis: 45%;
+    flex-grow: 1;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Espaço entre os 3 quadrados */
+}
+
+.info-box {
+    background-color: #1a1a1a;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #2c2c2c;
+    text-align: center;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.info-box:hover {
+    transform: translateY(-5px);
+    border-color: #00bcd4;
+}
+
+.info-box i { /* Estilo para os ícones */
+    font-size: 2rem;
+    color: #00bcd4;
+    margin-bottom: 15px;
+}
+
+.info-box h3 {
+    font-size: 1.3rem;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.info-box p {
+    font-size: 1rem;
+    color: #ccc;
+    line-height: 1.6;
+}
+
+/* Coluna da Direita (Horários) */
+.footer-horarios {
+    flex-basis: 45%;
+    flex-grow: 1;
+    min-width: 300px;
+    background-color: #1a1a1a;
+    padding: 25px 30px;
+    border-radius: 10px;
+    border: 1px solid #2c2c2c;
+}
+
+.footer-horarios h3 {
+    font-size: 1.3rem;
+    color: #00bcd4;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #2c2c2c;
+}
+
+.footer-horarios ul {
+    list-style: none;
+}
+
+.footer-horarios li {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1rem;
+    color: #ccc;
+    padding: 12px 0;
+    border-bottom: 1px dashed #444;
+}
+
+.footer-horarios li:last-child {
+    border-bottom: none;
+}
+
+.footer-horarios li span {
+    font-weight: 600;
+    color: #fff;
+    margin-right: 20px;
+}

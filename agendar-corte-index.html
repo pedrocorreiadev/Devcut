@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="shortcut icon" href="img/logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+    <title>Agendar Corte</title>
+</head>
+<body class="agendamento">
+    
+    <form id="form-agendamento">
+        <label for="nome">Seu Nome:</label>
+        <input type="text" id="nome" required>
+
+        <label for="barbeiro">Barbeiro:</label>
+        <select id="barbeiro" required onchange="mostrarFotoBarbeiro()">
+            <option value="" data-foto="">Selecione um Barbeiro</option>
+            <option value="1" data-foto="img/barbeiro-pedro.jpg">Pedro</option>
+            <option value="2" data-foto="img/barbeiro-paulo.jpg">Paulo</option>
+            <option value="3" data-foto="img/barbeiro-diniz.jpg">Diniz</option>
+            <option value="4" data-foto="img/barbeiro-nicolas.png">Nicolas</option>
+        </select>
+
+        <div id="container-barbeiro-selecao">
+            <img id="barbeiro-foto" src="" alt="Foto do Barbeiro" style="display: none;">
+            <p id="mensagem-selecao">Selecione seu barbeiro para ver a foto!</p>
+        </div>
+
+        <label for="data">Data:</label>
+        <input type="date" id="data" required>
+
+        <label for="hora">Hora:</label>
+        <select id="hora" required>
+            </select>
+    
+        <button type="submit">Agendar Corte</button>
+        </form>
+
+    <div id="modal-overlay" class="modal-overlay"></div>
+    
+    <div id="custom-modal" class="custom-modal">
+        <i class='bx bx-check-circle modal-icon'></i>
+        <h2>Agendamento Confirmado!</h2>
+        <p id="modal-message">Sua mensagem aparecerá aqui.</p>
+        <button id="modal-close-btn" class="btn-modal-close">OK</button>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
