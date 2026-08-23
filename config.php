@@ -18,7 +18,7 @@ if ($conexao->connect_error) {
 // 4. (Recomendado) Define o charset
 $conexao->set_charset("utf8");
 
-// IMPORTANTE: Remova qualquer comando 'echo' que você usou para o teste.
+// IMPORTANTE: Remova qualquer comando 'echo' usado para testes.
 
 ?>
 

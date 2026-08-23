@@ -9,7 +9,9 @@ body {
     font-family: "Poppins", sans-serif;
     background-color: #0f0f0f;
     color: #fff;
-    background: url('img/barbearia.jpg');
+    background-image:
+        linear-gradient(135deg, rgba(15, 15, 15, 0.92), rgba(0, 188, 212, 0.18)),
+        url("img/barbearia.jpg");
     background-size: cover;
     background-position: center;
     height: 110vh;
@@ -359,7 +361,9 @@ button[type="submit"]:active {
     justify-content: center;
     text-align: center;
     color: #fff;
-    background: url('/img/background\ aprimorado.png') no-repeat center center/cover; /* Imagem de fundo */
+    background:
+        linear-gradient(135deg, rgba(15, 15, 15, 0.9), rgba(0, 188, 212, 0.18)),
+        url("img/background aprimorado.png") no-repeat center center/cover; /* Imagem de fundo */
     /* adiciona um overlay escuro para melhorar de ler */
     box-shadow: inset 0 0 0 1000px rgba(0, 0, 0, 0.6);
     margin-top: -95px; /* Ajusta para compensar o header fixo, se necessário */
@@ -368,6 +372,7 @@ button[type="submit"]:active {
 
 .hero .container {
     max-width: 900px;
+    display: block;
 }
 
 .hero h1 {
@@ -424,6 +429,13 @@ main.conteudo-principal {
     margin-bottom: 40px;
     color: #00bcd4;
     text-align: center;
+}
+
+.extras-servicos .container,
+.nossos-servicos-lista .container,
+.nossa-equipe .container,
+.footer-contato .container {
+    display: block;
 }
 
 /* --- Estilos Para Serviços/Destaques --- */
@@ -495,7 +507,9 @@ main.conteudo-principal {
 
 /* Estilos e background da pagina de agendamento */
 body.agendamento {
-    background-image: url('/img/Fundo\ Agendamento\ 3.png');
+    background-image:
+        linear-gradient(135deg, rgba(15, 15, 15, 0.92), rgba(0, 188, 212, 0.18)),
+        url("img/Fundo Agendamento 3.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;

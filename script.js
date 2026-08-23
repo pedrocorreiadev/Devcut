@@ -1,3 +1,101 @@
+// --- FALLBACK PARA IMAGENS QUE SUMIRAM NO ZIP ---
+
+function escaparTextoSvg(texto) {
+    return String(texto)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+}
+
+function criarImagemReserva(titulo, tipo) {
+    const ehLogoNome = tipo === 'logo-nome';
+    const ehLogo = tipo === 'logo';
+    const ehAvatar = tipo === 'avatar';
+    const largura = ehLogoNome ? 360 : 640;
+    const altura = ehLogoNome ? 120 : (ehAvatar ? 640 : 420);
+    const textoPrincipal = escaparTextoSvg(titulo || 'DevCut');
+    const subtitulo = escaparTextoSvg(ehAvatar ? 'Barbeiro' : 'Barbearia');
+    const fonteTitulo = ehLogoNome ? 54 : (ehLogo ? 150 : 46);
+    const fonteSubtitulo = ehAvatar ? 30 : 24;
+
+    const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="${largura}" height="${altura}" viewBox="0 0 ${largura} ${altura}">
+            <defs>
+                <linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#101010"/>
+                    <stop offset="58%" stop-color="#1a1a1a"/>
+                    <stop offset="100%" stop-color="#00bcd4"/>
+                </linearGradient>
+                <radialGradient id="brilho" cx="50%" cy="35%" r="70%">
+                    <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.28"/>
+                    <stop offset="100%" stop-color="#00e5ff" stop-opacity="0"/>
+                </radialGradient>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#fundo)"/>
+            <rect width="100%" height="100%" fill="url(#brilho)"/>
+            <g opacity="0.2" stroke="#ffffff" stroke-width="2">
+                <path d="M0 ${altura * 0.68} C ${largura * 0.25} ${altura * 0.55}, ${largura * 0.42} ${altura * 0.84}, ${largura} ${altura * 0.62}" fill="none"/>
+                <path d="M0 ${altura * 0.78} C ${largura * 0.30} ${altura * 0.64}, ${largura * 0.58} ${altura}, ${largura} ${altura * 0.72}" fill="none"/>
+            </g>
+            ${ehAvatar ? `<circle cx="${largura / 2}" cy="${altura * 0.36}" r="${altura * 0.17}" fill="#161616" stroke="#00bcd4" stroke-width="10"/>
+            <path d="M${largura * 0.30} ${altura * 0.83} C${largura * 0.35} ${altura * 0.60}, ${largura * 0.65} ${altura * 0.60}, ${largura * 0.70} ${altura * 0.83}" fill="#161616" stroke="#00bcd4" stroke-width="10"/>` : ''}
+            ${ehLogo ? `<circle cx="${largura / 2}" cy="${altura / 2}" r="${Math.min(largura, altura) * 0.30}" fill="#111" stroke="#00bcd4" stroke-width="10"/>` : ''}
+            <text x="50%" y="${ehLogoNome ? '58%' : (ehAvatar ? '72%' : '52%')}" text-anchor="middle" fill="#ffffff" font-family="Poppins, Arial, sans-serif" font-size="${fonteTitulo}" font-weight="700">${textoPrincipal}</text>
+            ${!ehLogoNome && !ehLogo ? `<text x="50%" y="${ehAvatar ? '80%' : '64%'}" text-anchor="middle" fill="#00e5ff" font-family="Poppins, Arial, sans-serif" font-size="${fonteSubtitulo}" font-weight="600">${subtitulo}</text>` : ''}
+        </svg>
+    `;
+
+    return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+}
+
+function detalhesImagemReserva(img) {
+    const alt = img.getAttribute('alt') || '';
+    const altMinusculo = alt.toLowerCase();
+
+    if (img.closest('.logo') && altMinusculo.includes('nome')) {
+        return { titulo: 'DevCut', tipo: 'logo-nome' };
+    }
+
+    if (img.closest('.logo')) {
+        return { titulo: 'DC', tipo: 'logo' };
+    }
+
+    if (img.id === 'barbeiro-foto' || img.closest('.membro-equipe')) {
+        return { titulo: alt.replace('Barbeiro', '').trim() || 'DevCut', tipo: 'avatar' };
+    }
+
+    if (img.closest('.sobre-imagem')) {
+        return { titulo: 'Nossa Historia', tipo: 'barbearia' };
+    }
+
+    if (altMinusculo.includes('barba')) {
+        return { titulo: 'Barba e Cuidados', tipo: 'barba' };
+    }
+
+    return { titulo: alt || 'Corte DevCut', tipo: 'corte' };
+}
+
+function aplicarImagemReserva(img) {
+    if (img.dataset.fallbackAplicado === 'true' && img.src.startsWith('data:image/svg')) return;
+
+    const detalhes = detalhesImagemReserva(img);
+    img.dataset.originalSrc = img.getAttribute('src') || '';
+    img.dataset.fallbackAplicado = 'true';
+    img.src = criarImagemReserva(detalhes.titulo, detalhes.tipo);
+}
+
+function prepararFallbacksDeImagem() {
+    document.querySelectorAll('img').forEach((img) => {
+        img.addEventListener('error', () => aplicarImagemReserva(img));
+
+        if (img.getAttribute('src') && img.complete && img.naturalWidth === 0) {
+            aplicarImagemReserva(img);
+        }
+    });
+}
+
+
 // --- FUNÇÕES HELPER (Auxiliares) ---
 
 
@@ -64,15 +162,19 @@ function mostrarFotoBarbeiro() {
     if (!selectBarbeiro || !fotoBarbeiro || !mensagemSelecao) return;
 
     const fotoUrl = selectBarbeiro.options[selectBarbeiro.selectedIndex].getAttribute('data-foto');
+    const barbeiroNome = selectBarbeiro.options[selectBarbeiro.selectedIndex].textContent;
 
     if (fotoUrl) {
+        delete fotoBarbeiro.dataset.fallbackAplicado;
+        fotoBarbeiro.alt = `Foto do ${barbeiroNome}`;
         fotoBarbeiro.src = fotoUrl;
         fotoBarbeiro.style.display = 'block';
         mensagemSelecao.style.display = 'none';
-        carregarHorariosDisponiveis(); 
+        carregarHorariosDisponiveis();
     } else {
+        delete fotoBarbeiro.dataset.fallbackAplicado;
         fotoBarbeiro.style.display = 'none';
-        fotoBarbeiro.src = ''; 
+        fotoBarbeiro.src = '';
         mensagemSelecao.style.display = 'block';
         limparHorarios();
     }
@@ -114,9 +216,25 @@ function fecharModal() {
     }
 }
 
+function salvarAgendamentoLocal(dados) {
+    try {
+        const chave = 'devcut_agendamentos';
+        const agendamentos = JSON.parse(localStorage.getItem(chave) || '[]');
+        agendamentos.push({
+            ...dados,
+            criado_em: new Date().toISOString()
+        });
+        localStorage.setItem(chave, JSON.stringify(agendamentos));
+    } catch (error) {
+        console.warn('Nao foi possivel salvar o agendamento localmente:', error.message);
+    }
+}
+
 // --- INICIALIZAÇÃO E LISTENERS (DOMContentLoaded UNIFICADO) ---
 
 document.addEventListener('DOMContentLoaded', () => {
+    prepararFallbacksDeImagem();
+
     
     // --- GERAIS (Botões da Página Principal) ---
     const btnAgendar = document.getElementById('btn-agendar');
@@ -202,6 +320,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 hora: hora 
             };
 
+            const mensagemConfirmacao = `Agendamento de ${nome} com ${barbeiroNome} confirmado para ${data} às ${hora.substring(0, 5)}!`;
+
+            const confirmarLocalmente = () => {
+                salvarAgendamentoLocal(dadosParaEnvio);
+                abrirModal(mensagemConfirmacao);
+            };
+
+            if (window.location.protocol === 'file:') {
+                confirmarLocalmente();
+                return;
+            }
+
             // Envia os dados para o PHP (salvar_agendamento.php)
             fetch('salvar_agendamento.php', {
                 method: 'POST',
@@ -211,29 +341,23 @@ document.addEventListener('DOMContentLoaded', () => {
                 body: JSON.stringify(dadosParaEnvio)
             })
             .then(response => {
-                return response.json(); 
+                if (!response.ok) {
+                    throw new Error('O servidor nao confirmou o agendamento.');
+                }
+
+                return response.json();
             })
             .then(data => {
                 if (data.status === 'success') {
                     console.log("✅ Dados salvos com sucesso no BD:", data);
+                    abrirModal(mensagemConfirmacao);
                 } else {
-                    console.error('❌ Erro retornado pelo servidor (BD):', data.message);
+                    throw new Error(data.message || 'Erro retornado pelo servidor.');
                 }
             })
             .catch(error => {
                 console.error('❌ Erro de comunicação com o servidor. Detalhe:', error.message);
-            })
-            .finally(() => {
-                // 4. AÇÃO GARANTIDA: (MODIFICADO)
-                
-                // Remove o alert() antigo
-                // alert(`✅ Agendamento...`);
-
-                // CHAMA O NOVO MODAL com a mensagem dinâmica
-                const mensagemConfirmacao = `Agendamento de ${nome} com ${barbeiroNome} confirmado para ${data} às ${hora.substring(0, 5)}!`;
-                abrirModal(mensagemConfirmacao);
-
-                // A limpeza do formulário agora acontece na função fecharModal()
+                confirmarLocalmente();
             });
         });
     } // Fim do if (formAgendamento)
