@@ -11,7 +11,7 @@ body {
     color: #fff;
     background-image:
         linear-gradient(135deg, rgba(15, 15, 15, 0.92), rgba(0, 188, 212, 0.18)),
-        url("img/barbearia.jpg");
+        url("img/fundo agendamento.png");
     background-size: cover;
     background-position: center;
     height: 110vh;
@@ -363,7 +363,7 @@ button[type="submit"]:active {
     color: #fff;
     background:
         linear-gradient(135deg, rgba(15, 15, 15, 0.9), rgba(0, 188, 212, 0.18)),
-        url("img/background aprimorado.png") no-repeat center center/cover; /* Imagem de fundo */
+        url("img/background aprimorado.jpg") no-repeat center center/cover; /* Imagem de fundo */
     /* adiciona um overlay escuro para melhorar de ler */
     box-shadow: inset 0 0 0 1000px rgba(0, 0, 0, 0.6);
     margin-top: -95px; /* Ajusta para compensar o header fixo, se necessário */
@@ -509,7 +509,7 @@ main.conteudo-principal {
 body.agendamento {
     background-image:
         linear-gradient(135deg, rgba(15, 15, 15, 0.92), rgba(0, 188, 212, 0.18)),
-        url("img/Fundo Agendamento 3.png");
+        url("img/Fundo Agendamento 3.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
